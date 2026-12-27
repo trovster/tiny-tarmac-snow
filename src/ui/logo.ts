@@ -13,8 +13,11 @@ const truck = (load: string) => `
     <path fill="#fff" stroke-width="5" d="M234 108h12v16h-12z"/><path fill="none" stroke-width="5" d="M8 131h142"/>
     <path fill="#ffbe3d" d="M250 96q-13 40 14 78h14q-27-38-12-78z"/><path stroke-width="8" d="M232 146h18"/><circle cx="48" cy="148" r="24" fill="#2f3138"/><circle cx="196" cy="148" r="24" fill="#2f3138"/><circle cx="48" cy="148" r="8" fill="#f3ead6"/><circle cx="196" cy="148" r="8" fill="#f3ead6"/>
   </g>`
+/** Snowflakes falling over the truck on the icon: x, y and size. */
+const FLAKES = `<g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round">${[[14, -44, 13], [92, -50, 11], [168, -18, 13], [204, -54, 15], [262, -38, 11], [242, 18, 13], [272, 58, 9]]
+  .map(([x, y, r]) => `<g transform="translate(${x} ${y})">${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a})" d="M0 0V${-r}M${-r * 0.32} ${-r * 0.95}L0 ${-r * 0.62}L${r * 0.32} ${-r * 0.95}"/>`).join('')}</g>`).join('')}</g>`
 /** The app icons: the loaded truck and its plough, about 282 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it, and a tall load goes over the top. */
-export const ICON = truck(PARCELS)
+export const ICON = truck(PARCELS) + FLAKES
 /** The title lockup: road-sign slabs and the truck. All but its load and the tagline is where Tiny Tarmac's logo has it. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 540" role="img" aria-label="Tiny Tarmac: Snow Drift">
   <g transform="rotate(-3 500 250)">
