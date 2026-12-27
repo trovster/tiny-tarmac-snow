@@ -64,7 +64,7 @@ body:not([data-screen=playing]) :is(.hud, .touch-controls), body:not([data-scree
 .tools svg :is(path, circle, rect) { stroke-width: 2.4; }
 
 /* Touch controls */
-body:not(.touch) .touch-controls { display: none; }
+body:not(.touch) .touch-controls :is(.steer, .stick, .pad:not(.plough)) { display: none; } /* the plough is always there to click */
 .pad { display: grid; place-items: center; align-content: center; width: clamp(64px, 13vmin, 112px); height: clamp(64px, 13vmin, 112px); font-size: clamp(28px, 6vmin, 50px); background: #26272db8; border: 3px solid #fff6e4a8; border-radius: 22%; touch-action: none; }
 .pad svg :is(path, circle) { stroke-width: 2.6; }
 .pad span { font-size: clamp(11px, 1.9vmin, 16px); line-height: 1; }
