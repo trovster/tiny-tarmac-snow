@@ -4,7 +4,7 @@
 
 > **Black ice, cold deliveries.**
 
-[![Play Tiny Tarmac: Snow Drift](play-the-game.svg)](https://trovster.github.io/tiny-tarmac-snow/)
+[![Play Tiny Tarmac: Snow Drift](play-the-game.svg)](https://tiny-tarmac-snow.games.trovster.com/)
 <br>
 [Find out more](https://games.trovster.com/tiny-tarmac-snow/)
 
