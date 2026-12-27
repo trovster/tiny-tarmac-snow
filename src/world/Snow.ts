@@ -16,8 +16,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t
  */
 export class Snow {
   readonly data = new Uint8Array(WIDE * DEEP * 4)
-  /** Rows changed since they were last drawn. */
-  readonly dirty = new Set(Array(DEEP).keys())
+  /** Changed since it was last drawn. */
+  dirty = true
   /** Every cell of the hill road, by lane: up it on the left, then down. */
   readonly hill: [number[], number[]] = [[], []]
   private last = new Map<object, number>()
@@ -50,13 +50,12 @@ export class Snow {
     const c = Math.floor((x + EDGE) / CELL), r = Math.floor((z + EDGE) / CELL)
     return c < 0 || r < 0 || c >= WIDE || r >= DEEP ? 0 : (r * WIDE + c) * 4
   }
-  private touch(i: number) { this.dirty.add(Math.floor(i / 4 / WIDE)) }
   /** Every cell within `radius` of a point. */
   private each(p: Point, radius: number, f: (i: number, x: number, z: number) => void) {
     for (let r = Math.floor((p.z + EDGE - radius) / CELL); r <= (p.z + EDGE + radius) / CELL; r++) for (let c = Math.floor((p.x + EDGE - radius) / CELL); c <= (p.x + EDGE + radius) / CELL; c++) {
       if (c < 0 || r < 0 || c >= WIDE || r >= DEEP) continue
       const m = middle(c, r)
-      if (Math.hypot(m.x - p.x, m.z - p.z) <= radius) { const i = (r * WIDE + c) * 4; f(i, m.x, m.z); this.touch(i) }
+      if (Math.hypot(m.x - p.x, m.z - p.z) <= radius) { const i = (r * WIDE + c) * 4; f(i, m.x, m.z); this.dirty = true }
     }
   }
   /** All from 0 to 1, but for depth, which goes up to 2 in a drift. */
@@ -81,10 +80,11 @@ export class Snow {
     let sum = 0
     for (let u = -1.9; u <= 1.91; u += 0.19) {
       const i = this.index(x + c * u, z - s * u), keep = 0
-      sum += d[i]; d[i] = keep; d[i + 1] = 0; this.touch(i)
+      sum += d[i]; d[i] = keep; d[i + 1] = 0
     }
+    this.dirty = true
     const mean = sum / 21 / 127
-    if (mean > 0.02) for (const u of [2.15, 2.5, 2.85]) { const i = this.index(x + c * u, z - s * u); d[i] = Math.min(250, d[i] + mean * 34); d[i + 1] *= 0.8; this.touch(i) }
+    if (mean > 0.02) for (const u of [2.15, 2.5, 2.85]) { const i = this.index(x + c * u, z - s * u); d[i] = Math.min(250, d[i] + mean * 34); d[i + 1] *= 0.8 }
     return mean
   }
   /** Scatters grit across the lane behind. It melts all but the drifts. */
@@ -92,8 +92,9 @@ export class Snow {
     const s = Math.sin(yaw), c = Math.cos(yaw), d = this.data
     for (let u = -2.3; u <= 2.31; u += 0.19) for (const v of [0, -0.3]) {
       const i = this.index(x + c * u + s * v, z - s * u + c * v)
-      d[i + 2] = Math.max(d[i + 2], 215 + this.rand() * 40); d[i] = d[i] < 132 ? d[i] * 0.4 : d[i]; this.touch(i)
+      d[i + 2] = Math.max(d[i + 2], 215 + this.rand() * 40); d[i] = d[i] < 132 ? d[i] * 0.4 : d[i]
     }
+    this.dirty = true
   }
   /** A heap, where a car has gone in. */
   heap(p: Point, radius: number) { this.each(p, radius, i => { this.data[i] = Math.max(this.data[i], 235); this.data[i + 1] = 0 }) }
@@ -115,7 +116,7 @@ export class Snow {
       const more = full * (d[i + 2] > 110 ? 0.12 : 1)
       if (d[i] < 110) { const n = Math.floor(more + this.rand()); d[i] += n; if (n && d[i + 1]) d[i + 1] -= Math.min(d[i + 1], n * 2) }
     }
-    for (let r = from; r < to; r++) this.dirty.add(r)
+    this.dirty = true
   }
 }
 const middle = (c: number, r: number): Point => ({ x: (c + 0.5) * CELL - EDGE, z: (r + 0.5) * CELL - EDGE })

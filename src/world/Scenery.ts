@@ -88,8 +88,7 @@ export class Scenery {
     this.time += dt
     this.things.update(dt)
     const u = this.flakes.material.uniforms; u.time.value = this.time; u.at.value.copy(at)
-    const { dirty } = this.snow
-    if (dirty.size) { for (const r of dirty) this.map.addUpdateRange(r * WIDE * 4, WIDE * 4); this.map.needsUpdate = true; dirty.clear() } // a range can't be longer than a row
+    if (this.snow.dirty) { this.map.needsUpdate = true; this.snow.dirty = false } // all of it: three.js sends changed rows one by one, and the plough changes so many that phones stutter
   }
 }
 
