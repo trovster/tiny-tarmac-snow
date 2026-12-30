@@ -6,7 +6,7 @@
 
 [![Play Tiny Tarmac: Snow Drift](play-the-game.svg)](https://tiny-tarmac-snow.games.trovster.com/)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac-snow/)
+[Find out more](https://games.trovster.com/tiny-tarmac/snow/)
 
 The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) has gained a snow plough, and just in time. The village is buried, the hill is a sheet of black ice, and everybody has something in the post.
 
