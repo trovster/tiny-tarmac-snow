@@ -8,7 +8,7 @@
 <br>
 [Find out more](https://games.trovster.com/tiny-tarmac/snow/)
 
-The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) has gained a snow plough, and just in time. The village is buried, the hill is a sheet of black ice, and everybody has something in the post.
+The truck from [Tiny Tarmac](https://games.trovster.com/tiny-tarmac/) has gained a snow plough, and just in time. The village is buried, the hill is a sheet of black ice, and everybody has something in the post.
 
 Follow the arrow: white means something to pick up, yellow means somewhere to take it. Stop in the yellow ring. There are three kinds of job.
 
