@@ -11,7 +11,7 @@ npm run artwork      # in another (ARTWORK_URL=... if the server is not on :5173
 
 It needs Chrome (or Playwright's headless Chromium; set `CHROME_BIN` to point elsewhere) and, for the launch images, Python with Pillow (`pip install pillow`). Run it again after changing the logo, the truck or the look of the village.
 
-- **Logo:** `public/assets/ui/logo.webp`, drawn from `src/ui/logo.ts`. The title screen uses the same source directly. The splash in `index.html` shows it with a loading bar underneath; if the logo's shape changes, update the `aspect-ratio` there.
+- **Logo:** `public/assets/ui/logo.webp`, drawn from `src/ui/logo.ts`. Tiny Tarmac's road-sign slabs, the loaded truck, and a plate with the game's name in the yellow of TINY, as on every Odd Job. The title screen uses the same source directly. The splash in `index.html` shows it with a loading bar underneath; if the logo's shape changes, update the `aspect-ratio` there.
 - **App icons:** `favicon-32.png`, `apple-touch-icon.png` (180 × 180), `icon-192.png` and `icon-512.png` in `public/assets/ui/`. The loaded truck from the logo in falling snow, square and full-bleed, because iOS and Android round the corners themselves.
 - **Social card:** `public/assets/img/og-image.jpg` (1200 × 630). A capture of the running game, staged by `scripts/artwork.mjs`: the truck ploughing up the hill with the bus waiting behind it, clear of the logo. If the map changes, move the truck and the camera in step 3.
 - **iOS launch images:** `scripts/startup-images.py` draws the logo at every iPhone and iPad size, and prints the matching tags for `index.html`. They are not committed; the deploy workflow makes them before the build.

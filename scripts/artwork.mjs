@@ -59,7 +59,7 @@ for (const [file, size, fill] of [['favicon-32', 32, 0.94], ['apple-touch-icon',
 }
 
 // 2. Logo: the title lockup, on its own and transparent.
-await page(`<style>${face}body{margin:0}svg{display:block;width:100vw}</style>${LOGO}`, 1500, 810, true)
+await page(`<style>${face}body{margin:0}svg{display:block;width:100vw}</style>${LOGO}`, 1500, 930, true)
 await run('document.fonts.ready.then(() => document.fonts.size)')
 await sleep(200)
 await shot('ui/logo.webp', 'webp', 90)
