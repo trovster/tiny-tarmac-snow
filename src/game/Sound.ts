@@ -94,6 +94,7 @@ export class Sound {
   /** A thin, quick little song. */
   private robin(level: number) { let at = 0; for (let i = 0; i < 5 + Math.random() * 6; i++) { const f = 2600 + Math.random() * 2200; this.tone('sine', f, f * (0.8 + Math.random() * 0.5), 0.08, level, at); at += 0.06 + Math.random() * 0.09 } }
   private tone(type: Wave, from: number, to: number, length: number, level: number, delay = 0) {
+    if (level <= 0) return // out of earshot: a ramp to nothing throws, which would drop the frame
     const t = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain()
     o.type = type; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + length)
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.008); g.gain.setValueAtTime(level, t + Math.max(0.01, length * 0.35)); g.gain.exponentialRampToValueAtTime(0.0005, t + length)
