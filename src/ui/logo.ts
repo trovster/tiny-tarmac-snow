@@ -18,6 +18,8 @@ const FLAKES = `<g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="
   .map(([x, y, r]) => `<g transform="translate(${x} ${y})">${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a})" d="M0 0V${-r}M${-r * 0.32} ${-r * 0.95}L0 ${-r * 0.62}L${r * 0.32} ${-r * 0.95}"/>`).join('')}</g>`).join('')}</g>`
 /** The app icons: the loaded truck and its plough, about 282 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it, and a tall load goes over the top. */
 export const ICON = truck(PARCELS) + FLAKES
+/** The tagline, and again with a narrower outline: the wide one alone leaves see-through specks inside letters like o. The words are a little closer together than usual, or there would be more between them. */
+const outlined = (text: string) => text + text.replace('stroke-width="14"', 'stroke-width="7"')
 /** The title lockup: road-sign slabs, the truck, and a plate for the game's name, in the yellow of TINY. All but the truck's load and the words is the same on every Odd Job. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 620" role="img" aria-label="Tiny Tarmac: Snow Drift">
   <g transform="rotate(-3 500 300)">
@@ -32,5 +34,5 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 620" role="img" a
     <g transform="translate(562 26)">${truck(PARCELS)}</g>
     <path fill="#ffbe3d" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M196 416h610l-14 100H182z"/>
     <text x="494" y="497" text-anchor="middle" ${FONT} font-size="90" fill="#26272d" textLength="490" lengthAdjust="spacingAndGlyphs">SNOW DRIFT</text>
-    <text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Black ice, cold deliveries.</text>
+    ${outlined(`<text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" word-spacing="-3" stroke-linejoin="round" paint-order="stroke">Black ice, cold deliveries.</text>`)}
   </g></svg>`
