@@ -38,7 +38,7 @@ export class UI {
       <section class="title" aria-label="Title screen">
         <div class="lockup">${LOGO}</div>
         <div class="levels"></div>
-        <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>E</kbd> Plough</span><span><kbd>H</kbd> Horn</span><span><kbd>L</kbd> Lights</span><span><kbd>R</kbd> Reset</span></p>
+        <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>H</kbd> Horn</span><span><kbd>L</kbd> Lights</span><span><kbd>R</kbd> Reset</span><span><kbd>E</kbd> Plough</span></p>
       </section>
       <section class="hud" aria-label="Shift">
         <div class="card load"><div class="cargo"><div class="slots">${`<i>${icons.parcel}</i>`.repeat(CAPACITY)}</div></div><i class="car">${icons.car}</i><div class="meter hill" role="meter" aria-label="Hill gritted" aria-valuemin="0" aria-valuemax="100"><span></span><i></i></div><span class="round"></span></div>
